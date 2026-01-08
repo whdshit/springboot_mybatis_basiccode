@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qau.crud.book.Mapper.bookMapper">
+
+    <insert id="insert">
+        insert into book (bookname,bookstart,booktype) values (#{bookname},#{bookstart},#{booktype})
+    </insert>
+
+    <delete id="delete">
+        delete from book where id = #{id}
+    </delete>
+
+    <update id="update">
+        update book
+        <set>
+            <if test="bookname != null and bookname != ''">
+                bookname = #{bookname}
+            </if>
+            <if test="bookstart != null and bookstart != ''">
+                bookstart = #{bookstart}
+            </if>
+            <if test="booktype != null and booktype != ''">
+                booktype = #{booktype}
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="select" resultType="com.qau.crud.book.pojo.Book">
+        select * from book
+    </select>
+</mapper>
